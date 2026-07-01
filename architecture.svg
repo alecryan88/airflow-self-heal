@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 540" font-family="'Segoe UI', system-ui, sans-serif">
+  <!-- Background -->
+  <rect width="860" height="540" rx="12" fill="#0f1117"/>
+
+  <!-- Title -->
+  <text x="430" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#e2e8f0" letter-spacing="0.5">Airflow AI — Self-Healing Pipeline</text>
+
+  <!-- ── flaky_pipeline DAG box ── -->
+  <rect x="30" y="68" width="200" height="100" rx="8" fill="#1e2130" stroke="#4a5568" stroke-width="1.5"/>
+  <text x="130" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#a0aec0" letter-spacing="1">DAG</text>
+  <text x="130" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#63b3ed">flaky_pipeline</text>
+  <rect x="55" y="120" width="150" height="30" rx="5" fill="#2d3748"/>
+  <text x="130" y="140" text-anchor="middle" font-size="11" fill="#fc8181">task: run_pipeline</text>
+  <text x="130" y="158" text-anchor="middle" font-size="10" fill="#718096">on_failure_callback ↓</text>
+
+  <!-- ── Arrow: flaky_pipeline → retry_strategist ── -->
+  <!-- vertical down from flaky_pipeline -->
+  <line x1="130" y1="168" x2="130" y2="210" stroke="#e53e3e" stroke-width="2" stroke-dasharray="5,3"/>
+  <!-- horizontal right -->
+  <line x1="130" y1="210" x2="340" y2="210" stroke="#e53e3e" stroke-width="2" stroke-dasharray="5,3"/>
+  <!-- arrow head -->
+  <polygon points="340,205 352,210 340,215" fill="#e53e3e"/>
+  <text x="235" y="204" text-anchor="middle" font-size="10" fill="#e53e3e">POST /dagRuns</text>
+
+  <!-- ── retry_strategist DAG outer box ── -->
+  <rect x="352" y="60" width="468" height="420" rx="10" fill="#111827" stroke="#2d3748" stroke-width="1.5"/>
+  <text x="586" y="82" text-anchor="middle" font-size="11" font-weight="600" fill="#a0aec0" letter-spacing="1">DAG</text>
+  <text x="586" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#63b3ed">retry_strategist</text>
+
+  <!-- Step 1: fetch_failure_context -->
+  <rect x="372" y="115" width="428" height="76" rx="7" fill="#1a2035" stroke="#3182ce" stroke-width="1.3"/>
+  <text x="460" y="135" font-size="10" font-weight="600" fill="#63b3ed">@task</text>
+  <text x="586" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#e2e8f0">fetch_failure_context</text>
+  <text x="586" y="170" text-anchor="middle" font-size="10" fill="#718096">GET task instance state · error logs · retry history  →  XCom</text>
+  <text x="586" y="184" text-anchor="middle" font-size="10" fill="#718096">REST API  ·  token cache  ·  retry + backoff</text>
+
+  <!-- Arrow down -->
+  <line x1="586" y1="191" x2="586" y2="210" stroke="#4a5568" stroke-width="1.5"/>
+  <polygon points="581,210 586,220 591,210" fill="#4a5568"/>
+
+  <!-- Step 2: analyze_failure -->
+  <rect x="372" y="220" width="428" height="100" rx="7" fill="#1a2035" stroke="#805ad5" stroke-width="1.3"/>
+  <text x="460" y="240" font-size="10" font-weight="600" fill="#9f7aea">AgentOperator</text>
+  <text x="586" y="257" text-anchor="middle" font-size="13" font-weight="700" fill="#e2e8f0">analyze_failure</text>
+  <text x="586" y="274" text-anchor="middle" font-size="10" fill="#718096">LLM: pydanticai_default  ·  Skill: retry-strategist</text>
+  <text x="586" y="290" text-anchor="middle" font-size="10" fill="#718096">Prompt includes XCom context from fetch step</text>
+  <rect x="430" y="300" width="312" height="14" rx="4" fill="#2d3748"/>
+  <text x="586" y="311" text-anchor="middle" font-size="10" fill="#9f7aea">→ RetryStrategy { action · delay_minutes · reasoning }</text>
+
+  <!-- Arrow down -->
+  <line x1="586" y1="320" x2="586" y2="338" stroke="#4a5568" stroke-width="1.5"/>
+  <polygon points="581,338 586,348 591,338" fill="#4a5568"/>
+
+  <!-- Step 3: approve_strategy -->
+  <rect x="372" y="348" width="428" height="62" rx="7" fill="#1a2035" stroke="#d69e2e" stroke-width="1.3"/>
+  <text x="460" y="368" font-size="10" font-weight="600" fill="#ecc94b">ApprovalOperator</text>
+  <text x="586" y="385" text-anchor="middle" font-size="13" font-weight="700" fill="#e2e8f0">approve_strategy</text>
+  <text x="586" y="401" text-anchor="middle" font-size="10" fill="#718096">Human approves or rejects · default 15 min · overridable via dag_run.conf</text>
+
+  <!-- Arrow down -->
+  <line x1="586" y1="410" x2="586" y2="428" stroke="#4a5568" stroke-width="1.5"/>
+  <polygon points="581,428 586,438 591,428" fill="#4a5568"/>
+
+  <!-- Step 4: execute_strategy -->
+  <rect x="372" y="438" width="428" height="32" rx="7" fill="#1a2035" stroke="#38a169" stroke-width="1.3"/>
+  <text x="460" y="454" font-size="10" font-weight="600" fill="#68d391">@task</text>
+  <text x="586" y="461" text-anchor="middle" font-size="13" font-weight="700" fill="#e2e8f0">execute_strategy</text>
+
+  <!-- Action chips -->
+  <rect x="372" y="476" width="96" height="18" rx="5" fill="#2f855a"/>
+  <text x="420" y="489" text-anchor="middle" font-size="10" fill="#c6f6d5">retry_now</text>
+
+  <rect x="476" y="476" width="96" height="18" rx="5" fill="#2f855a"/>
+  <text x="524" y="489" text-anchor="middle" font-size="10" fill="#c6f6d5">retry_later</text>
+
+  <rect x="580" y="476" width="70" height="18" rx="5" fill="#744210"/>
+  <text x="615" y="489" text-anchor="middle" font-size="10" fill="#fefcbf">skip</text>
+
+  <rect x="658" y="476" width="70" height="18" rx="5" fill="#742a2a"/>
+  <text x="693" y="489" text-anchor="middle" font-size="10" fill="#fed7d7">alert</text>
+
+  <text x="586" y="515" text-anchor="middle" font-size="10" fill="#718096">audit record → XCom on every path</text>
+
+  <!-- ── Skills box (left, aligned to analyze step) ── -->
+  <rect x="30" y="220" width="200" height="90" rx="7" fill="#1a202c" stroke="#553c9a" stroke-width="1.3"/>
+  <text x="130" y="240" text-anchor="middle" font-size="10" font-weight="600" fill="#9f7aea" letter-spacing="1">SKILLS</text>
+  <text x="130" y="258" text-anchor="middle" font-size="11" fill="#d6bcfa">retry-strategist</text>
+  <text x="130" y="272" text-anchor="middle" font-size="10" fill="#718096">maps errors → actions</text>
+  <text x="130" y="290" text-anchor="middle" font-size="11" fill="#d6bcfa">airflow-explainer</text>
+  <text x="130" y="304" text-anchor="middle" font-size="10" fill="#718096">explains Airflow concepts</text>
+
+  <!-- Arrow: skills → analyze_failure -->
+  <line x1="230" y1="265" x2="370" y2="265" stroke="#553c9a" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <polygon points="370,260 382,265 370,270" fill="#553c9a"/>
+
+  <!-- ── Variables box (bottom left) ── -->
+  <rect x="30" y="350" width="200" height="60" rx="7" fill="#1a202c" stroke="#2d7d46" stroke-width="1.3"/>
+  <text x="130" y="370" text-anchor="middle" font-size="10" font-weight="600" fill="#68d391" letter-spacing="1">AIRFLOW VARIABLES</text>
+  <text x="130" y="388" text-anchor="middle" font-size="10" fill="#718096">flaky_pipeline_should_fail</text>
+  <text x="130" y="403" text-anchor="middle" font-size="10" fill="#718096">recovery_dag_id</text>
+
+  <!-- Arrow: execute_strategy → variables (PATCH) -->
+  <line x1="372" y1="454" x2="240" y2="380" stroke="#38a169" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <polygon points="244,374 230,380 240,390" fill="#38a169"/>
+  <text x="290" y="408" text-anchor="middle" font-size="9" fill="#38a169">PATCH variable</text>
+
+  <!-- ── Shared HTTP Client note ── -->
+  <rect x="30" y="440" width="200" height="55" rx="7" fill="#1a202c" stroke="#2c5282" stroke-width="1.3"/>
+  <text x="130" y="460" text-anchor="middle" font-size="10" font-weight="600" fill="#63b3ed" letter-spacing="1">SHARED HTTP CLIENT</text>
+  <text x="130" y="476" text-anchor="middle" font-size="10" fill="#718096">token cache · retry/backoff</text>
+  <text x="130" y="490" text-anchor="middle" font-size="10" fill="#718096">dags/utils/airflow_api.py</text>
+</svg>

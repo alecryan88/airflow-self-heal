@@ -1,0 +1,8 @@
+{"timestamp":"2026-06-13T20:24:24.336453Z","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":179}
+{"timestamp":"2026-06-13T20:24:24.336735Z","level":"info","event":"Filling up the DagBag from /Users/alecryan/Desktop/airflow_ai/airflow_home/dags/hitl_demo.py","logger":"airflow.models.dagbag.DagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2026-06-13T20:24:24.380484Z","level":"info","event":"Waiting for response","logger":"airflow.task.operators.airflow.providers.standard.operators.hitl.ApprovalOperator","filename":"hitl.py","lineno":199}
+{"timestamp":"2026-06-13T20:24:24.380592Z","level":"info","event":"Pausing task as DEFERRED. ","dag_id":"hitl_demo","task_id":"approve_value","run_id":"manual__2026-06-13T20:24:22.942147+00:00","logger":"task","filename":"task_runner.py","lineno":844}
+{"timestamp":"2026-06-13T20:24:47.233049Z","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":179}
+{"timestamp":"2026-06-13T20:24:47.233420Z","level":"info","event":"Filling up the DagBag from /Users/alecryan/Desktop/airflow_ai/airflow_home/dags/hitl_demo.py","logger":"airflow.models.dagbag.DagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2026-06-13T20:24:47.271490Z","level":"info","event":"Skipping downstream tasks","logger":"airflow.task.operators.airflow.providers.standard.operators.hitl.ApprovalOperator","filename":"hitl.py","lineno":443}
+{"timestamp":"2026-06-13T20:24:47.277284Z","level":"info","event":"Skipping downstream tasks.","logger":"task","filename":"task_runner.py","lineno":935}
