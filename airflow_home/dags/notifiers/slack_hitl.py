@@ -28,12 +28,14 @@ class SlackHITLNotifier(BaseNotifier):
         airflow_base_url: str = "http://localhost:8080",
         webhook_base_url: str = "",
     ) -> None:
+        """Store Slack credentials and Airflow URLs used to build the notification."""
         self.bot_token = bot_token
         self.channel = channel
         self.airflow_base_url = airflow_base_url
         self.webhook_base_url = webhook_base_url
 
     def notify(self, context) -> None:
+        """Post the Approve/Reject Slack message for the given HITL task instance."""
         ti = context["ti"]
         dag_id = context["dag"].dag_id
         run_id = context["run_id"]
@@ -63,6 +65,7 @@ class SlackHITLNotifier(BaseNotifier):
         )
 
         def btn_value(option: str) -> str:
+            """Build the JSON payload embedded in a button's `value` field."""
             return json.dumps({
                 "dag_id": dag_id,
                 "run_id": run_id,

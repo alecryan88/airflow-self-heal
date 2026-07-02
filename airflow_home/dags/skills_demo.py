@@ -16,6 +16,7 @@ SKILLS_DIR = os.path.join(os.path.dirname(__file__), "..", "..", ".claude", "ski
     tags=["ai", "skills"],
 )
 def skills_demo():
+    """Minimal example DAG demonstrating `AgentSkillsToolset`."""
     AgentOperator(
         task_id="ask_with_skills",
         prompt="What is XCom in Apache Airflow and when should I use it?",

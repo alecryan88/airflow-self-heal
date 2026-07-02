@@ -12,8 +12,11 @@ from airflow.sdk import dag, task
     tags=["hitl"],
 )
 def hitl_demo():
+    """Minimal example DAG demonstrating `ApprovalOperator` alone."""
+
     @task
     def generate_value() -> str:
+        """Produce a sample value for the human approver to review."""
         return "42"
 
     approve = ApprovalOperator(
@@ -25,6 +28,7 @@ def hitl_demo():
 
     @task
     def on_approved():
+        """Run once the human approver accepts the generated value."""
         print("Value was approved!")
 
     generate_value() >> approve >> on_approved()
