@@ -59,5 +59,5 @@ Requires the `apache-airflow-providers-amazon` package (installed in `venv`) and
 
 ## Gotchas
 
-- The `retry-strategist` skill text instructs the model to query the metadata DB directly — this is descriptive guidance for the LLM's reasoning, not something the runtime supports; actual data comes from `fetch_failure_context` over REST.
+- The `retry-strategist` skill directs the model to the REST-API-backed tools (`get_dag_runs`, `get_task_runs`, `get_task_logs` from `build_history_toolset`) plus the failure context in the prompt. It must never reference the metadata DB directly — Airflow 3.x task workers can't reach it.
 - SQLite is the default backend (local dev only). Switch `sql_alchemy_conn` to PostgreSQL for real workloads.
