@@ -40,6 +40,7 @@ app = FastAPI()
 
 
 def _verify_slack_signature(body: bytes, timestamp: str, signature: str) -> bool:
+    """Verify a Slack request signature and reject requests older than 5 minutes."""
     if abs(time.time() - float(timestamp)) > 300:
         return False
     basestring = f"v0:{timestamp}:{body.decode()}"
@@ -50,6 +51,7 @@ def _verify_slack_signature(body: bytes, timestamp: str, signature: str) -> bool
 
 
 def _slack_update(channel_id: str, message_ts: str, blocks: list) -> None:
+    """Update an existing Slack message in place (used to swap buttons for a result line)."""
     data = json.dumps({"channel": channel_id, "ts": message_ts, "blocks": blocks}).encode()
     req = urllib.request.Request(
         "https://slack.com/api/chat.update",
@@ -68,6 +70,7 @@ def _slack_update(channel_id: str, message_ts: str, blocks: list) -> None:
 
 @app.post("/slack/actions")
 async def slack_actions(request: Request) -> Response:
+    """Handle a Slack Approve/Reject button click: record the HITL response and update the message."""
     body = await request.body()
     timestamp = request.headers.get("X-Slack-Request-Timestamp", "")
     signature = request.headers.get("X-Slack-Signature", "")

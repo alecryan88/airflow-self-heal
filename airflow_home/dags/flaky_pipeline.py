@@ -75,6 +75,7 @@ def flaky_pipeline():
 
     @task(on_failure_callback=trigger_recovery_dag)
     def transform(data):
+        """Simulate a 429-style rate-limit failure when the demo flag is set."""
         should_fail = Variable.get("flaky_pipeline_should_fail", default_var="true").lower() == "true"
         if should_fail:
             raise ConnectionError(

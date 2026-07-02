@@ -9,6 +9,7 @@ _LOG_CHAR_LIMIT = 8000
 
 
 def get_dag_runs(dag_id: str, state: str | None = None, limit: int = 20) -> list[dict]:
+    """List recent runs of a DAG, most recent first, optionally filtered by state."""
     token = get_token()
     params = [("order_by", "-run_after"), ("limit", limit)]
     if state:
@@ -31,6 +32,7 @@ def get_dag_runs(dag_id: str, state: str | None = None, limit: int = 20) -> list
 
 
 def get_task_runs(dag_id: str, task_id: str, state: str | None = None, limit: int = 20) -> list[dict]:
+    """List recent runs of a single task across all DAG runs, most recent first."""
     token = get_token()
     params = [("task_id", task_id), ("order_by", "-start_date"), ("limit", limit)]
     if state:
@@ -55,6 +57,7 @@ def get_task_runs(dag_id: str, task_id: str, state: str | None = None, limit: in
 
 
 def get_task_logs(dag_id: str, run_id: str, task_id: str, try_number: int = 1) -> str:
+    """Fetch and return the log text for one task instance try, truncated to the last N chars."""
     token = get_token()
     encoded_run_id = urllib.parse.quote(run_id, safe="")
     try:
@@ -78,6 +81,7 @@ def get_task_logs(dag_id: str, run_id: str, task_id: str, try_number: int = 1) -
 
 
 def build_history_toolset() -> FunctionToolset:
+    """Build a FunctionToolset exposing DAG/task run history and log lookups to the agent."""
     toolset = FunctionToolset()
     toolset.add_function(
         get_dag_runs,
